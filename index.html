@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLEX — Магазин одягу</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f7;
+    color: #252525;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+header {
+    background: #202020;
+    color: white;
+    padding: 18px 6%;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00a046;
+    letter-spacing: 3px;
+}
+
+.catalog-btn {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 13px 20px;
+    border-radius: 6px;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 600px;
+}
+
+.search input {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.search button {
+    background: #00a046;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 0 5px 5px 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.header-actions a {
+    color: white;
+    text-decoration: none;
+}
+
+.header-menu {
+    display: flex;
+    gap: 30px;
+    margin-top: 22px;
+}
+
+.header-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-menu a:hover {
+    color: #00a046;
+}
+
+.hero {
+    background: linear-gradient(120deg, #171717, #343434);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 18px;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    background: #00a046;
+    color: white;
+    font-weight: bold;
+}
+
+.hero button:hover {
+    background: #008438;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero-buttons button {
+    margin: 0;
+    background: #444;
+    border: 1px solid #666;
+    padding: 12px 20px;
+}
+
+.hero-buttons button:hover {
+    background: #00a046;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 25px 6%;
+    background: white;
+}
+
+.benefit {
+    text-align: center;
+    padding: 15px;
+}
+
+.benefit span {
+    font-size: 27px;
+}
+
+.benefit h3 {
+    font-size: 15px;
+    margin: 10px 0 5px;
+}
+
+.benefit p {
+    color: #888;
+    font-size: 13px;
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 25px;
+    padding: 40px 6%;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.sidebar-box h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.sidebar-box p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.sidebar-box a {
+    display: block;
+    color: #444;
+    text-decoration: none;
+    padding: 11px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.sidebar-box a:hover {
+    color: #00a046;
+}
+
+.sidebar-button {
+    width: 100%;
+    padding: 12px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.catalog-content {
+    min-width: 0;
+}
+
+.welcome {
+    background: white;
+    padding: 28px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.category {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    color: #00a046;
+}
+
+.category .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e7f7ed;
+    color: #008438;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.rating {
+    color: #ff9d00;
+    margin: 10px 0;
+}
+
+.card h3 {
+    margin-bottom: 9px;
+    font-size: 17px;
+}
+
+.description {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    min-height: 40px;
+}
+
+.price {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.buy {
+    flex: 1;
+    padding: 12px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.buy:hover {
+    background: #008438;
+}
+
+.favorite {
+    padding: 12px;
+    background: #f1f1f1;
+    border: none;
+    border-radius: 5px;
+}
+
+.favorite.selected {
+    color: red;
+    background: #ffeaea;
+}
+
+.promo {
+    background: #222;
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+    margin: 35px 0;
+    text-align: center;
+}
+
+.promo h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.promo p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.promo button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background: #00a046;
+    color: white;
+    border-radius: 5px;
+}
+
+.newsletter {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 35px;
+}
+
+.newsletter h2 {
+    margin-bottom: 10px;
+}
+
+.newsletter p {
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.newsletter input {
+    padding: 12px;
+    width: 60%;
+    max-width: 350px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.newsletter button {
+    padding: 12px 20px;
+    background: #00a046;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+footer {
+    background: #202020;
+    color: white;
+    padding: 40px 6%;
+    margin-top: 35px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+footer h2 {
+    color: #00a046;
+    font-size: 28px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer a {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: #00a046;
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.cart-count {
+    background: #00a046;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 12px;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #202020;
+    color: white;
+    padding: 17px 25px;
+    border-left: 5px solid #00a046;
+    border-radius: 7px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 1000px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-top {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .newsletter button {
+        width: 100%;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-top">
+
+        <div class="logo">FLEX.</div>
+
+        <button class="catalog-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+            ☰ Каталог
+        </button>
+
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Я шукаю...">
+            <button onclick="searchProducts()">Знайти</button>
+        </div>
+
+        <div class="header-actions">
+            <span>UA</span>
+            <a href="#favorites">♡</a>
+            <a href="#products">🛒 <span class="cart-count" id="cartCount">0</span></a>
+        </div>
+
+    </div>
+
+    <nav class="header-menu">
+        <a href="#">Головна</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#products">Товари</a>
+        <a href="#promo">Акції</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>YOUR STYLE. YOUR FLEX.</h1>
+
+    <p>Одяг, взуття та аксесуари для твого неповторного стилю.</p>
+
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        ПЕРЕГЛЯНУТИ КАТАЛОГ
+    </button>
+
+    <div class="hero-buttons">
+
+        <button onclick="showMessage('Ласкаво просимо до магазину FLEX!')">
+            Привітання
+        </button>
+
+        <button onclick="showMessage('Дякуємо, що обираєш наш магазин!')">
+            Повідомлення
+        </button>
+
+        <button onclick="showMessage('Бажаємо гарного дня та приємних покупок!')">
+            Побажання
+        </button>
+
+    </div>
+</section>
+
+<section class="benefits">
+
+    <div class="benefit">
+        <span>🚚</span>
+        <h3>Швидка доставка</h3>
+        <p>Доставка по всій Україні</p>
+    </div>
+
+    <div class="benefit">
+        <span>💳</span>
+        <h3>Зручна оплата</h3>
+        <p>Кілька способів оплати</p>
+    </div>
+
+    <div class="benefit">
+        <span>↩️</span>
+        <h3>Легке повернення</h3>
+        <p>14 днів на повернення</p>
+    </div>
+
+    <div class="benefit">
+        <span>⭐</span>
+        <h3>Якість товарів</h3>
+        <p>Стиль та комфорт щодня</p>
+    </div>
+
+</section>
+
+<main class="catalog-layout" id="catalog">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-box">
+            <h3>Довідковий центр</h3>
+
+            <a href="#contacts">Про магазин</a>
+            <a href="#contacts">Доставка та оплата</a>
+            <a href="#contacts">Повернення товару</a>
+            <a href="#contacts">Часті запитання</a>
+            <a href="#contacts">Зв'язатися з нами</a>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Ласкаво просимо!</h3>
+
+            <p>
+                Раді бачити тебе в магазині FLEX!
+                Тут ти знайдеш сучасний одяг,
+                взуття та аксесуари для будь-якого образу.
+            </p>
+
+            <button class="sidebar-button" onclick="showMessage('Дякуємо за інтерес до FLEX!')">
+                Дізнатися більше
+            </button>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Категорії товарів</h3>
+
+            <a href="#products" onclick="filterCategory('Взуття')">👟 Взуття</a>
+            <a href="#products" onclick="filterCategory('Одяг')">👕 Одяг</a>
+            <a href="#products" onclick="filterCategory('Аксесуари')">👜 Аксесуари</a>
+            <a href="#products" onclick="filterCategory('Верхній одяг')">🧥 Верхній одяг</a>
+            <a href="#products" onclick="filterCategory('Сумки')">🎒 Сумки</a>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Інформація</h3>
+
+            <a href="#contacts">Про нас</a>
+            <a href="#contacts">Наші контакти</a>
+            <a href="#contacts">Умови використання</a>
+        </div>
+
+    </aside>
+
+    <section class="catalog-content">
+
+        <div class="welcome">
+            <h2>Ласкаво просимо до FLEX!</h2>
+
+            <p>
+                FLEX — це сучасний інтернет-магазин одягу,
+                взуття та аксесуарів. Ми створили простір,
+                де кожен може знайти щось особливе для себе.
+                Обирай улюблені товари та створюй власний стиль!
+            </p>
+        </div>
+
+        <h2 class="section-title">Каталог товарів</h2>
+
+        <div class="categories">
+
+            <div class="category" onclick="filterCategory('Взуття')">
+                <div class="icon">👟</div>
+                <h3>Взуття</h3>
+            </div>
+
+            <div class="category" onclick="filterCategory('Одяг')">
+                <div class="icon">👕</div>
+                <h3>Одяг</h3>
+            </div>
+
+            <div class="category" onclick="filterCategory('Аксесуари')">
+                <div class="icon">👜</div>
+                <h3>Аксесуари</h3>
+            </div>
+
+            <div class="category" onclick="filterCategory('Верхній одяг')">
+                <div class="icon">🧥</div>
+                <h3>Верхній одяг</h3>
+            </div>
+
+            <div class="category" onclick="filterCategory('Сумки')">
+                <div class="icon">🎒</div>
+                <h3>Сумки</h3>
+            </div>
+
+            <div class="category" onclick="filterCategory('Головні убори')">
+                <div class="icon">🧢</div>
+                <h3>Головні убори</h3>
+            </div>
+
+        </div>
+
+        <h2 class="section-title" id="products">Популярні товари</h2>
+
+        <div class="products" id="productList">
+
+            <div class="card" data-category="Взуття">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Кросівки">
+
+                <span class="badge">Популярне</span>
+                <div class="rating">★★★★★</div>
+                <h3>Nike Air Max</h3>
+
+                <p class="description">
+                    Стильні спортивні кросівки для щоденного використання.
+                </p>
+
+                <p class="price">2 500 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button class="favorite">♡ Обране</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="Одяг">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Футболка">
+
+                <span class="badge">Новинка</span>
+                <div class="rating">★★★★★</div>
+                <h3>Basic T-shirt</h3>
+
+                <p class="description">
+                    Базова футболка з м'якої та приємної тканини.
+                </p>
+
+                <p class="price">850 грн</p>
+
+                <div class="buttons">
+                    <button class="buy">Купити</button>
+                    <button
